@@ -203,27 +203,6 @@ class SupportsMeta(type):
     Instead of a string key the dict may also contain a tuple returned
     from :meth:`callable`.
     """
-    def __new__(mcs, name, bases, dct):
-        cls = type.__new__(mcs, name, bases, dct)
-        base = next((x for x in reversed(getmro(cls)) if type(x) is mcs and x is not cls), None)
-        if base is None:
-            return cls
-        for attr, methods in base.__support_attrs__.items():
-            if isinstance(methods, str):
-                methods = (methods,)
-            if isinstance(attr, tuple):
-                supported = attr[0](cls)
-                message = attr[1]
-            else:
-                supported = getattr(cls, attr, getattr(base, attr))
-                message = f'{attr} is True'
-            for method in methods:
-                is_overridden = (getattr(base, method) != getattr(cls, method))
-                if not supported and is_overridden:
-                    raise TypeError(f'{name} cannot override {method} unless {message}')
-                elif supported and not is_overridden:
-                    raise TypeError(f'{name} must override {method} if {message}')
-        return cls
 
     @staticmethod
     def callable(func, message):

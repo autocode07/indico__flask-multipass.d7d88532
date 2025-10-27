@@ -63,7 +63,7 @@ class StaticGroup(Group):
         return identifier in self.provider.settings['groups'][self.name]
 
 
-class StaticIdentityProvider(IdentityProvider):
+class StaticIdentityProvider():
     """Provides identity information from a static list.
 
     This provider should NEVER be use in any production system.

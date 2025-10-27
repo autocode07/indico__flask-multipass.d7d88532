@@ -203,6 +203,16 @@ class SupportsMeta(type):
     Instead of a string key the dict may also contain a tuple returned
     from :meth:`callable`.
     """
+
+    @staticmethod
+    def callable(func, message):
+        """Returns an object suitable for more complex
+
+        :param func: A callable that is invoked with the dict of the
+                     newly created object
+        :param message: The message to show in case of a failure.
+        """
+        return func, message
     def __new__(mcs, name, bases, dct):
         cls = type.__new__(mcs, name, bases, dct)
         base = next((x for x in reversed(getmro(cls)) if type(x) is mcs and x is not cls), None)
@@ -224,13 +234,3 @@ class SupportsMeta(type):
                 elif supported and not is_overridden:
                     raise TypeError(f'{name} must override {method} if {message}')
         return cls
-
-    @staticmethod
-    def callable(func, message):
-        """Returns an object suitable for more complex
-
-        :param func: A callable that is invoked with the dict of the
-                     newly created object
-        :param message: The message to show in case of a failure.
-        """
-        return func, message
